@@ -14,7 +14,7 @@
   ],
   "drops": [
     {
-      "item": "croptopia:tea",
+      "item": "croptopia:tea_leaves",
       "min": 2,
       "max": 4,
       "chance": 1.0

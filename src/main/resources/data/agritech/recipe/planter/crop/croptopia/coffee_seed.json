@@ -14,7 +14,7 @@
   ],
   "drops": [
     {
-      "item": "croptopia:coffee",
+      "item": "croptopia:coffee_beans",
       "min": 2,
       "max": 4,
       "chance": 1.0

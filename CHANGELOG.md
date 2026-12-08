@@ -46,3 +46,7 @@ All notable changes to this project will be documented here.
 - Network traffic performance improvements
 - Slightly improved harvest logic
 - Crates now respects item pickup delay on player-dropped items
+
+## [1.1.0.6+fabric-mc26.1.2] - 2026-12-08
+### Fixed
+- Fixed Croptopia tea and coffee drops
