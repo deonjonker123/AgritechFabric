@@ -109,12 +109,12 @@ public class PlanterMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inv) {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 88 + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 88 + row * 18, Slot.Section.INVENTORY));
     }
 
     private void addPlayerHotbar(Inventory inv) {
         for (int i = 0; i < 9; i++)
-            addSlot(new Slot(inv, i, 8 + i * 18, 146));
+            addSlot(new Slot(inv, i, 8 + i * 18, 146, Slot.Section.HOTBAR));
     }
 
     private static class PlanterSlot extends Slot {
@@ -122,7 +122,7 @@ public class PlanterMenu extends AbstractContainerMenu {
         private final int index;
 
         public PlanterSlot(PlanterBlockEntity be, int index, int x, int y) {
-            super(be, index, x, y);
+            super(be, index, x, y, Section.CONTAINER);
             this.be = be;
             this.index = index;
         }
@@ -140,7 +140,7 @@ public class PlanterMenu extends AbstractContainerMenu {
 
     private static class FertilizerSlot extends Slot {
         public FertilizerSlot(PlanterBlockEntity be, int index, int x, int y) {
-            super(be, index, x, y);
+            super(be, index, x, y, Section.CONTAINER);
         }
 
         @Override
@@ -151,7 +151,7 @@ public class PlanterMenu extends AbstractContainerMenu {
 
     private static class OutputSlot extends Slot {
         public OutputSlot(PlanterBlockEntity be, int index, int x, int y) {
-            super(be, index, x, y);
+            super(be, index, x, y, Section.CONTAINER);
         }
 
         @Override

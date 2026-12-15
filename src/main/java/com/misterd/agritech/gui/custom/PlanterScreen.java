@@ -5,9 +5,9 @@ import com.misterd.agritech.compat.jei.PlanterRecipeCategory;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -31,8 +31,8 @@ public class PlanterScreen extends AbstractContainerScreen<PlanterMenu> {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                 this.leftPos, this.topPos, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
 
@@ -40,17 +40,17 @@ public class PlanterScreen extends AbstractContainerScreen<PlanterMenu> {
         if (growthProgress > 0.0F) {
             int barHeight = (int) (54.0F * growthProgress);
             int barY = this.topPos + 17 + 54 - barHeight;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                     this.leftPos + 40, barY,
                     176.0F, (float) (54 - barHeight),
                     6, barHeight, 256, 256);
         }
 
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+        super.extractContents(graphics);
+        extractCustomTooltips(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (mouseX >= this.leftPos + 40 && mouseX <= this.leftPos + 46
                 && mouseY >= this.topPos + 18 && mouseY <= this.topPos + 71) {
             float progress = this.menu.getGrowthProgress();
@@ -79,9 +79,7 @@ public class PlanterScreen extends AbstractContainerScreen<PlanterMenu> {
             graphics.setComponentTooltipForNextFrame(this.font, List.of(
                     Component.translatable("tooltip.agritech.slot.fertilizer")
             ), mouseX, mouseY);
-            return;
         }
-        super.extractTooltip(graphics, mouseX, mouseY);
     }
 
     @Override

@@ -61,3 +61,6 @@ All notable changes to this project will be documented here.
 ## [3.0.0.3+fabric-mc26.3] - 2026-12-08
 ### Fixed
 - Fixed Croptopia tea and coffee drops
+
+## [4.0.0.0+fabric-mc26.4] - 2026-12-08
+- Port to 26.4

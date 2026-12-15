@@ -47,7 +47,7 @@ public class CrateMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < 6; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(be, row * 9 + col, 8 + col * 18, 19 + row * 18));
+                addSlot(new Slot(be, row * 9 + col, 8 + col * 18, 19 + row * 18, Slot.Section.CONTAINER));
 
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
@@ -88,11 +88,11 @@ public class CrateMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inv) {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 142 + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 142 + row * 18, Slot.Section.INVENTORY));
     }
 
     private void addPlayerHotbar(Inventory inv) {
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inv, col, 8 + col * 18, 200));
+            addSlot(new Slot(inv, col, 8 + col * 18, 200, Slot.Section.HOTBAR));
     }
 }

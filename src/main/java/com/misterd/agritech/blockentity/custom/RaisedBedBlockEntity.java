@@ -7,7 +7,7 @@ import com.misterd.agritech.gui.custom.RaisedBedMenu;
 import com.misterd.agritech.recipe.DropEntry;
 import com.misterd.agritech.recipe.PlantIndex;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -272,7 +272,7 @@ public class RaisedBedBlockEntity extends BlockEntity implements Container, Menu
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

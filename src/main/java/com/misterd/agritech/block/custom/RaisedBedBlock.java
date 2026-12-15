@@ -159,7 +159,7 @@ public class RaisedBedBlock extends BaseEntityBlock {
 
         bed.setItem(RaisedBedBlockEntity.SLOT_SOIL, heldItem.copyWithCount(1));
         if (!player.getAbilities().instabuild) heldItem.shrink(1);
-        level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+        SoundEvents.GRAVEL.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         level.sendBlockUpdated(pos, state, state, 3);
         bed.setChanged();
         return InteractionResult.SUCCESS;

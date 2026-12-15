@@ -92,12 +92,12 @@ public class RaisedBedMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inv) {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 52 + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 52 + row * 18, Slot.Section.INVENTORY));
     }
 
     private void addPlayerHotbar(Inventory inv) {
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inv, col, 8 + col * 18, 110));
+            addSlot(new Slot(inv, col, 8 + col * 18, 110, Slot.Section.HOTBAR));
     }
 
     private static class RaisedBedSlot extends Slot {
@@ -105,7 +105,7 @@ public class RaisedBedMenu extends AbstractContainerMenu {
         private final int index;
 
         public RaisedBedSlot(RaisedBedBlockEntity be, int index, int x, int y) {
-            super(be, index, x, y);
+            super(be, index, x, y, Section.CONTAINER);
             this.be = be;
             this.index = index;
         }

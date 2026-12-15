@@ -4,7 +4,7 @@ import com.misterd.agritech.blockentity.ATBlockEntities;
 import com.misterd.agritech.config.ATConfig;
 import com.misterd.agritech.gui.custom.CrateMenu;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -170,7 +170,7 @@ public class CrateBlockEntity extends BlockEntity implements Container, MenuProv
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

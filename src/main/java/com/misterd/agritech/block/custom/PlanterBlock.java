@@ -137,7 +137,7 @@ public class PlanterBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(CLOCHED, false), 3);
             level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, new ItemStack(ATItems.CLOCHE)));
-            level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.5F, 1.2F);
+            SoundEvents.GLASS.breakSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 0.5F, 1.2F));
         }
         return InteractionResult.SUCCESS;
     }
@@ -147,7 +147,7 @@ public class PlanterBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(CLOCHED, true), 3);
             if (!player.getAbilities().instabuild) heldItem.shrink(1);
-            level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            SoundEvents.GLASS.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 0.5F, 1.2F));
         }
         return InteractionResult.SUCCESS;
     }
@@ -193,7 +193,7 @@ public class PlanterBlock extends BaseEntityBlock {
 
         planter.setItem(PlanterBlockEntity.SLOT_SOIL, heldItem.copyWithCount(1));
         if (!player.getAbilities().instabuild) heldItem.shrink(1);
-        level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+        SoundEvents.GRAVEL.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         level.sendBlockUpdated(pos, state, state, 3);
         planter.setChanged();
         return InteractionResult.SUCCESS;
