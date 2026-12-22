@@ -1,0 +1,15 @@
+{
+  "type": "agritech:crop",
+  "drops": [
+    {
+      "chance": 1.0,
+      "item": "minecraft:cactus",
+      "max": 3,
+      "min": 1
+    }
+  ],
+  "seed": "minecraft:cactus",
+  "soils": [
+    "#agritech:sand_soils"
+  ]
+}
