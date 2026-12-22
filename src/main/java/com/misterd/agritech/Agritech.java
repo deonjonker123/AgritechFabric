@@ -1,5 +1,7 @@
 package com.misterd.agritech;
 
+import com.misterd.agritech.config.ATConfig;
+import com.misterd.agritech.datamap.ATDataMaps;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -11,6 +13,8 @@ public class Agritech implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ATConfig.register();
+        ATDataMaps.register();
     }
 
     public static ResourceLocation id(String path) {
