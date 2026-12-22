@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "agritech:block/warped_planter"
+      }
+    },
+    {
+      "apply": {
+        "model": "agritech:block/cloche_dome"
+      },
+      "when": {
+        "cloched": "true"
+      }
+    }
+  ]
+}

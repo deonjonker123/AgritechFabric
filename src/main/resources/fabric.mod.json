@@ -20,6 +20,9 @@
 		],
 		"client": [
 			"com.misterd.agritech.AgritechClient"
+		],
+		"fabric-datagen": [
+			"com.misterd.agritech.AgritechDataGenerator"
 		]
 	},
 	"depends": {
