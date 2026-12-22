@@ -5,34 +5,31 @@
 	"name": "Agritech",
 	"description": "Farming automation mod. Planters grow your crops and trees for you.",
 	"authors": [
-		"Me!"
+		"MisterD Modding"
 	],
 	"contact": {
-		"homepage": "#",
-		"sources": "#"
+		"homepage": "https://github.com/deonjonker123/AgritechFabric",
+		"sources": "https://github.com/deonjonker123/AgritechFabric"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/agritech/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.misterd.Agritech"
+			"com.misterd.agritech.Agritech"
 		],
 		"client": [
-			"com.misterd.client.AgritechClient"
+			"com.misterd.agritech.AgritechClient"
 		]
 	},
-	"mixins": [
-		"modid.mixins.json",
-		{
-			"config": "agritech.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.21.1",
+		"minecraft": "1.21.1",
 		"java": ">=21",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"cloth-config": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }
