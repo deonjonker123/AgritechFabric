@@ -8,13 +8,13 @@
     }
   ],
   "type": "agritech:crop",
-  "seed": "biomesoplenty:pink_hibicus",
+  "seed": "biomesoplenty:pink_hibiscus",
   "soils": [
     "#agritech:tree_soils"
   ],
   "drops": [
     {
-      "item": "biomesoplenty:pink_hibicus",
+      "item": "biomesoplenty:pink_hibiscus",
       "min": 1,
       "max": 1,
       "chance": 1.0
