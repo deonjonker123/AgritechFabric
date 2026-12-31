@@ -4,8 +4,8 @@
     {
       "chance": 1.0,
       "item": "minecraft:sculk",
-      "max": 2,
-      "min": 4
+      "max": 4,
+      "min": 2
     },
     {
       "chance": 1.0,

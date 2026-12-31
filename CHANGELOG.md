@@ -50,3 +50,7 @@ All notable changes to this project will be documented here.
 ## [1.1.0.6+fabric-mc26.1.2] - 2026-12-08
 ### Fixed
 - Fixed Croptopia tea and coffee drops
+
+## [1.1.0.7+fabric-mc26.1.2] - 2026-12-31
+### Fixed
+- Fixed a few broken item IDs
