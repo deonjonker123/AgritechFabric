@@ -64,3 +64,7 @@ All notable changes to this project will be documented here.
 
 ## [4.0.0.0+fabric-mc26.4] - 2026-12-08
 - Port to 26.4
+
+## [4.0.0.1+fabric-mc26.4] - 2026-12-31
+### Fixed
+- Fixed a few broken item IDs
