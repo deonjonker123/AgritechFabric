@@ -3,18 +3,18 @@
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
-        "biomeswevegone"
+        "biomesoplenty"
       ]
     }
   ],
   "type": "agritech:crop",
-  "seed": "biomeswevegone:japanses_orchid",
+  "seed": "biomesoplenty:pink_hibiscus",
   "soils": [
     "#agritech:tree_soils"
   ],
   "drops": [
     {
-      "item": "biomeswevegone:japanses_orchid",
+      "item": "biomesoplenty:pink_hibiscus",
       "min": 1,
       "max": 1,
       "chance": 1.0
